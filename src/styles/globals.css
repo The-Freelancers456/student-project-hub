@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: oklch(0.985 0.003 270);
+  --foreground: oklch(0.19 0.02 270);
+  --card: oklch(1 0 0 / 0.72);
+  --popover: oklch(1 0 0);
+  --muted: oklch(0.955 0.008 270);
+  --muted-foreground: oklch(0.47 0.025 270);
+  --border: oklch(0.9 0.01 270);
+  --input: oklch(0.86 0.014 270);
+  --primary: oklch(0.51 0.22 277);
+  --primary-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.52 0.21 27);
+  --success: oklch(0.47 0.12 155);
+  --ring: oklch(0.58 0.2 277);
+}
+
+.dark {
+  --background: oklch(0.15 0.018 275);
+  --foreground: oklch(0.95 0.006 270);
+  --card: oklch(0.22 0.022 275 / 0.62);
+  --popover: oklch(0.21 0.022 275);
+  --muted: oklch(0.27 0.022 275);
+  --muted-foreground: oklch(0.74 0.02 270);
+  --border: oklch(1 0 0 / 0.11);
+  --input: oklch(1 0 0 / 0.18);
+  --primary: oklch(0.54 0.21 277);
+  --primary-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.72 0.17 25);
+  --success: oklch(0.77 0.14 155);
+  --ring: oklch(0.7 0.17 277);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-ring: var(--ring);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply min-h-dvh bg-background font-sans text-foreground antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@utility glass {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 20px 50px -30px oklch(0.2 0.08 277 / 0.45);
+}
+
+@utility aurora {
+  background-image:
+    radial-gradient(60rem 30rem at 10% -10%, oklch(0.62 0.2 277 / 0.2), transparent 60%),
+    radial-gradient(50rem 30rem at 100% 0%, oklch(0.72 0.15 200 / 0.16), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 110%, oklch(0.68 0.19 330 / 0.12), transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

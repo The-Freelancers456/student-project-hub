@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+coverage/
+src/generated/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets: only the example file is committed
+.env
+.env.*
+!.env.example
+
+.mail-outbox/
+playwright-report/
+test-results/
+.DS_Store
+*.log
