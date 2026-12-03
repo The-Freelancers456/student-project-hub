@@ -33,7 +33,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         </a>
         <ThemeProvider nonce={nonce}>
           {children}
-          <Toaster position="top-right" theme="system" richColors />
+          <Toaster position="top-right" theme="system" />
         </ThemeProvider>
       </body>
     </html>

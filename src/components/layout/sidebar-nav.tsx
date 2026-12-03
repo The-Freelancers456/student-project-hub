@@ -28,7 +28,7 @@ export function SidebarNav({
           )}
           <ul className="space-y-1">
             {section.links.map(({ href, label, icon: Icon }) => {
-              const active = pathname === href;
+              const active = pathname === href || pathname.startsWith(`${href}/`);
               return (
                 <li key={href}>
                   <Link

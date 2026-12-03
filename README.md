@@ -2,7 +2,7 @@
 
 An open-source platform for managing a final-year academic project from idea to submission.
 
-**Status: early development.** The landing page, authentication and account management work today.
+**Status: early development.** The landing page, accounts, dashboard and project management work today.
 Project, task, document and the other features are planned in the [roadmap](docs/roadmap.md).
 
 ## What works now
@@ -13,6 +13,7 @@ Project, task, document and the other features are planned in the [roadmap](docs
 - Session list and revocation
 - Student profile
 - Light and dark themes
+- Projects with team roles, email invitations, milestones, notes and history
 - Dashboard with project progress, tasks, calendar, meetings, team and charts
 - Landing page with contact form, double opt-in newsletter, privacy page and SEO metadata
 
@@ -75,6 +76,18 @@ unreadable.
 
 Contact messages are always stored in the database. Set `CONTACT_INBOX` to also receive
 them by email. The newsletter collects confirmed subscribers; sending issues is not built.
+
+## Project roles
+
+| Role     | Can                                                                       |
+| -------- | ------------------------------------------------------------------------- |
+| Owner    | Everything, including deleting the project and changing any role          |
+| Leader   | Edit the project, manage members and reviewers, moderate notes            |
+| Member   | View, and write notes                                                     |
+| Guide    | View, write notes, set the status and manage milestones (one per project) |
+| Reviewer | View only                                                                 |
+
+Invitations are accepted only by an account with the invited, verified email address.
 
 ## Security notes
 

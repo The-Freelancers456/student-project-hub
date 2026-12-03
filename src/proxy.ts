@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { SIGN_IN_PATH } from "@/lib/constants";
 import { contentSecurityPolicy } from "@/lib/csp";
 
-const PROTECTED_PREFIXES = ["/dashboard", "/settings"];
+const PROTECTED_PREFIXES = ["/dashboard", "/settings", "/projects", "/invitations"];
 
 /**
  * Adds the CSP nonce and redirects visitors without a session cookie early.

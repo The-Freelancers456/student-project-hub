@@ -1,10 +1,18 @@
-import { CircleCheck, CircleDashed, MonitorSmartphone, ShieldCheck, UserRound } from "lucide-react";
+import {
+  CircleCheck,
+  CircleDashed,
+  FolderPlus,
+  MonitorSmartphone,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 import { Panel } from "./panel";
 
 const actions = [
+  { href: "/projects/new", label: "New project", icon: FolderPlus },
   { href: "/settings/profile", label: "Edit profile", icon: UserRound },
   { href: "/settings/security", label: "Security settings", icon: ShieldCheck },
   { href: "/settings/sessions", label: "Review sessions", icon: MonitorSmartphone },

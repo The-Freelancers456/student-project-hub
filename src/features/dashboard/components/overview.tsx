@@ -1,4 +1,5 @@
 import { AlarmClock, CircleCheckBig, FolderKanban, ListTodo, Rocket } from "lucide-react";
+import Link from "next/link";
 
 import { dueLabel, humanise, progress } from "@/features/dashboard/metrics";
 import type { DashboardData } from "@/features/dashboard/server/dashboard-repository";
@@ -41,8 +42,11 @@ export function CurrentProject({
     return (
       <Panel title="Current project" className={className}>
         <EmptyState icon={Rocket}>
-          You are not part of a project yet. Creating and joining projects arrives in an upcoming
-          release.
+          You are not part of a project yet.{" "}
+          <Link href="/projects/new" className="font-medium text-foreground underline">
+            Create one
+          </Link>{" "}
+          or accept an invitation.
         </EmptyState>
       </Panel>
     );
@@ -58,7 +62,11 @@ export function CurrentProject({
       <div className="space-y-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-lg font-semibold">{project.title}</h3>
+            <h3 className="text-lg font-semibold">
+              <Link href={`/projects/${project.slug}`} className="rounded-sm hover:underline">
+                {project.title}
+              </Link>
+            </h3>
             <span className="rounded-full border px-2.5 py-0.5 text-xs">
               {humanise(project.status)}
             </span>

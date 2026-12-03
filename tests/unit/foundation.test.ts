@@ -14,6 +14,13 @@ import {
 import { contactSchema, newsletterTokenSchema } from "../../src/features/marketing/schemas";
 import { contactNotificationEmail } from "../../src/features/marketing/server/emails";
 import { structuredData } from "../../src/features/marketing/structured-data";
+import {
+  assignableRoles,
+  can,
+  canRemove,
+  invitableRoles,
+} from "../../src/features/projects/policy";
+import { projectSchema, toProjectData } from "../../src/features/projects/schemas";
 import { clientIp } from "../../src/lib/client-ip";
 import { initials } from "../../src/lib/initials";
 import { safeRedirectPath } from "../../src/lib/redirect";
@@ -268,5 +275,41 @@ describe("dashboard metrics", () => {
     expect(dueLabel("2026-12-03", "2026-12-03")).toBe("Due today");
     expect(dueLabel("2026-12-04", "2026-12-03")).toBe("1 day left");
     expect(dueLabel("2026-12-01", "2026-12-03")).toBe("2 days overdue");
+  });
+});
+
+describe("project rules", () => {
+  it("limits what each role may do", () => {
+    expect(can("REVIEWER", "note.write")).toBe(false);
+    expect(can("GUIDE", "project.status")).toBe(true);
+    expect(can("GUIDE", "project.update")).toBe(false);
+    expect(can("LEADER", "project.delete")).toBe(false);
+  });
+
+  it("stops leaders reaching above themselves", () => {
+    expect(canRemove("LEADER", "OWNER")).toBe(false);
+    expect(canRemove("LEADER", "GUIDE")).toBe(false);
+    expect(assignableRoles("LEADER", "MEMBER")).not.toContain("OWNER");
+    expect(assignableRoles("LEADER", "LEADER")).toEqual([]);
+    expect(invitableRoles("OWNER")).not.toContain("OWNER");
+    expect(invitableRoles("MEMBER")).toEqual([]);
+  });
+
+  it("validates dates and links, and removes repeated technologies", () => {
+    const input = {
+      title: "Smart attendance",
+      summary: "",
+      problem: "",
+      startDate: "2026-12-10",
+      dueDate: "2026-12-01",
+      repositoryUrl: "",
+      technologies: "React, react ,  Node   JS",
+    };
+    expect(projectSchema.safeParse(input).success).toBe(false);
+    const valid = projectSchema.parse({ ...input, dueDate: "2027-03-01" });
+    expect(toProjectData(valid).technologies).toEqual(["react", "Node JS"]);
+    for (const repositoryUrl of ["javascript:alert(1)", "http://example.com"]) {
+      expect(projectSchema.safeParse({ ...input, dueDate: "", repositoryUrl }).success).toBe(false);
+    }
   });
 });

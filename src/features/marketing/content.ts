@@ -47,8 +47,8 @@ export const features: Feature[] = [
   {
     icon: Users,
     title: "Projects and teams",
-    description: "Members, guides, departments, technology stack and milestones.",
-    available: false,
+    description: "Members, guides, roles, technology stack, milestones and notes.",
+    available: true,
   },
   {
     icon: ListChecks,
@@ -113,7 +113,7 @@ export const steps = [
   },
   {
     title: "Set up the project",
-    description: "Add your team and guide, then break the work into milestones and tasks.",
+    description: "Add your team and guide, then plan milestones. Available today.",
   },
   {
     title: "Build and track",
@@ -148,7 +148,7 @@ export const faqs = [
   {
     question: "Is it ready to use?",
     answer:
-      "Not for managing a whole project yet. Accounts, security settings and profiles work today. The other features are being built in phases listed in the public roadmap.",
+      "Partly. Accounts, projects, teams, milestones, notes and the dashboard work today. Tasks and the other features are being built in phases listed in the public roadmap.",
   },
   {
     question: "What does it cost?",

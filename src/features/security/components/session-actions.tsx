@@ -1,26 +1,8 @@
 "use client";
 
-import { useTransition } from "react";
-import { toast } from "sonner";
-
 import { Button } from "@/components/ui/button";
 import { revokeOtherSessionsAction, revokeSessionAction } from "@/features/security/actions";
-import type { ActionResult } from "@/lib/action-result";
-
-function useAction() {
-  const [pending, startTransition] = useTransition();
-  const run = (action: () => Promise<ActionResult>) =>
-    startTransition(async () => {
-      try {
-        const result = await action();
-        if (result.ok) toast.success(result.message);
-        else toast.error(result.message);
-      } catch {
-        toast.error("Could not reach the server. Check your connection.");
-      }
-    });
-  return { pending, run };
-}
+import { useAction } from "@/components/use-action";
 
 export function RevokeSessionButton({ sessionId, label }: { sessionId: string; label: string }) {
   const { pending, run } = useAction();

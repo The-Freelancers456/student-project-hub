@@ -13,24 +13,13 @@ import { contactNotificationEmail, newsletterConfirmationEmail } from "./emails"
 import { getMailer } from "@/server/adapters/mail";
 import { getEnv } from "@/server/env";
 import { logger } from "@/server/logger";
-import { consumeRateLimit } from "@/server/rate-limit-repository";
+import { withinLimits } from "@/server/rate-limit";
 
 const HOUR = 60 * 60;
 const DAY = 24 * HOUR;
 const CONFIRMATION_TTL_MS = 7 * DAY * 1000;
 
 const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
-
-type Rule = [key: string, limit: number, windowSeconds: number];
-
-/** Rules run in order, so a blocked address does not use up the shared allowance. */
-async function withinLimits(...rules: Rule[]) {
-  if (getEnv().AUTH_RATE_LIMIT === "off") return true;
-  for (const [key, limit, window] of rules) {
-    if (!(await consumeRateLimit(`public:${key}`, limit, window))) return false;
-  }
-  return true;
-}
 
 export type SubmissionOutcome = "accepted" | "limited";
 

@@ -1,9 +1,20 @@
-import { LayoutDashboard, MonitorSmartphone, ShieldCheck, UserRound } from "lucide-react";
+import {
+  FolderKanban,
+  LayoutDashboard,
+  MailOpen,
+  MonitorSmartphone,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react";
 
 export const navSections = [
   {
     title: "Workspace",
-    links: [{ href: "/dashboard", label: "Dashboard", icon: LayoutDashboard }],
+    links: [
+      { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+      { href: "/projects", label: "Projects", icon: FolderKanban },
+      { href: "/invitations", label: "Invitations", icon: MailOpen },
+    ],
   },
   {
     title: "Account",

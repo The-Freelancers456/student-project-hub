@@ -26,6 +26,7 @@ export async function loadDashboard(userId: string, now = new Date()) {
         orderBy: { updatedAt: "desc" },
         select: {
           id: true,
+          slug: true,
           title: true,
           summary: true,
           status: true,

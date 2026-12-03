@@ -28,6 +28,18 @@ export const daysBetween = (from: string, to: string) =>
 export const formatDay = (date: Date, timeZone: string) =>
   new Intl.DateTimeFormat("en-GB", { timeZone, day: "numeric", month: "short" }).format(date);
 
+/** For date-only columns and other places where the year matters. */
+export const formatDate = (date: Date, timeZone = "UTC") =>
+  new Intl.DateTimeFormat("en-GB", {
+    timeZone,
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+
+/** A date-only column as the value of `<input type="date">`. */
+export const toDateInput = (date: Date | null) => date?.toISOString().slice(0, 10) ?? "";
+
 export const formatDayTime = (date: Date, timeZone: string) =>
   new Intl.DateTimeFormat("en-GB", {
     timeZone,

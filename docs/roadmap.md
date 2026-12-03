@@ -1,6 +1,6 @@
 # Roadmap
 
-Phases 1 to 4 are done. Every phase ends with passing lint, typecheck, tests and build, updated docs, and a review.
+Phases 1 to 5 are done. Institutions and departments moved to Phase 5b. Every phase ends with passing lint, typecheck, tests and build, updated docs, and a review.
 
 | Phase | Scope                                                                                                                                           |
 | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -8,7 +8,8 @@ Phases 1 to 4 are done. Every phase ends with passing lint, typecheck, tests and
 | 2     | Foundation (scaffold, design tokens, themes, Docker, CI) and authentication: email, Google, GitHub, verification, reset, 2FA, sessions, profile |
 | 3     | Landing page and SEO                                                                                                                            |
 | 4     | App shell and student dashboard                                                                                                                 |
-| 5     | Institutions, projects, members, invitations, RBAC                                                                                              |
+| 5     | Projects, members, invitations, roles, milestones, notes, history                                                                               |
+| 5b    | Institutions and departments                                                                                                                    |
 | 6     | Tasks: list, kanban, calendar, timeline, recurrence, comments, mentions                                                                         |
 | 7     | Files: folders, upload, preview, versions, recycle bin                                                                                          |
 | 8     | Collaboration: chat, activity feed, notifications                                                                                               |
