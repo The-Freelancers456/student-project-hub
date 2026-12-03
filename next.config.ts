@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Stops `next dev` writing AGENTS.md into the repository.
   agentRules: false,
+  // Dependency advisories are enforced by `npm audit` in CI instead.
+  experimental: { agentUpgrade: false },
   reactStrictMode: true,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
