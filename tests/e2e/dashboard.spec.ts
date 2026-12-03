@@ -21,7 +21,10 @@ test("the dashboard goes from empty to showing a project", async ({ page }) => {
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
 
-  await expect(page.getByText("You are not part of a project yet.")).toBeVisible();
+  // While a page streams in, React can briefly hold a hidden second copy outside <main>.
+  const emptyProject = "You are not part of a project yet.";
+  await expect(page.getByRole("main").getByText(emptyProject)).toBeVisible();
+  await expect(page.getByText(emptyProject)).toHaveCount(1);
   await expectAccessible(page);
 
   execFileSync("npx", ["tsx", "scripts/seed-demo.ts", email], {
