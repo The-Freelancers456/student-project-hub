@@ -2,7 +2,7 @@
 
 An open-source platform for managing a final-year academic project from idea to submission.
 
-**Status: early development.** Authentication and account management work today.
+**Status: early development.** The landing page, authentication and account management work today.
 Project, task, document and the other features are planned in the [roadmap](docs/roadmap.md).
 
 ## What works now
@@ -13,6 +13,7 @@ Project, task, document and the other features are planned in the [roadmap](docs
 - Session list and revocation
 - Student profile
 - Light and dark themes
+- Landing page with contact form, double opt-in newsletter, privacy page and SEO metadata
 
 ## Run it locally
 
@@ -53,6 +54,7 @@ first password. `docker compose down` stops the stack; adding `-v` also deletes 
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | no         | Google sign-in                        |
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | no         | GitHub sign-in                        |
 | `CLIENT_IP_HEADER`                         | production | Header carrying the real client IP    |
+| `CONTACT_INBOX`                            | no         | Receives contact form messages        |
 
 OAuth redirect URLs: `<BETTER_AUTH_URL>/api/auth/callback/google` and
 `<BETTER_AUTH_URL>/api/auth/callback/github`.
@@ -66,6 +68,9 @@ unreadable.
 2. Import the repository and set the variables above, with `MAIL_TRANSPORT=smtp`.
 3. Run `npm run db:deploy` against that database before the first release and after
    each release that adds a migration.
+
+Contact messages are always stored in the database. Set `CONTACT_INBOX` to also receive
+them by email. The newsletter collects confirmed subscribers; sending issues is not built.
 
 ## Security notes
 

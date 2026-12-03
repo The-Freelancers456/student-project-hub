@@ -4,6 +4,10 @@ import { authErrorFromQuery, authErrorMessage } from "../../src/features/auth/er
 import { resetPasswordSchema, signInSchema, totpSchema } from "../../src/features/auth/schemas";
 import { profileSchema, toProfileData } from "../../src/features/profile/schemas";
 import { contentSecurityPolicy } from "../../src/lib/csp";
+import { contactSchema, newsletterTokenSchema } from "../../src/features/marketing/schemas";
+import { contactNotificationEmail } from "../../src/features/marketing/server/emails";
+import { structuredData } from "../../src/features/marketing/structured-data";
+import { clientIp } from "../../src/lib/client-ip";
 import { initials } from "../../src/lib/initials";
 import { safeRedirectPath } from "../../src/lib/redirect";
 import { describeUserAgent } from "../../src/lib/user-agent";
@@ -166,5 +170,38 @@ describe("output safety", () => {
       "Chrome on macOS",
     );
     expect(describeUserAgent(null)).toBe("Unknown device");
+  });
+});
+
+describe("marketing", () => {
+  it("normalises contact input and rejects short messages", () => {
+    const input = { name: " Asha ", email: " ASHA@Example.com ", message: "Hello there, team" };
+    expect(contactSchema.parse({ ...input, website: "" })).toMatchObject({
+      name: "Asha",
+      email: "asha@example.com",
+    });
+    expect(contactSchema.safeParse({ ...input, message: "hi", website: "" }).success).toBe(false);
+    expect(newsletterTokenSchema.safeParse("../etc").success).toBe(false);
+  });
+
+  it("escapes visitor text in notification email", () => {
+    const mail = contactNotificationEmail({
+      to: "ops@example.test",
+      name: "<b>x</b>",
+      email: "x@example.test",
+      message: "<script>alert(1)</script>",
+    });
+    expect(mail.html).not.toContain("<script>");
+    expect(mail.html).not.toContain("<b>x</b>");
+  });
+
+  it("keeps structured data inside its script tag", () => {
+    expect(structuredData("</script>")).not.toContain("</script>");
+  });
+
+  it("takes the first address from the IP header", () => {
+    const headers = new Headers({ "x-forwarded-for": "203.0.113.7, 10.0.0.1" });
+    expect(clientIp(headers, "x-forwarded-for")).toBe("203.0.113.7");
+    expect(clientIp(new Headers(), "x-forwarded-for")).toBe("unknown");
   });
 });

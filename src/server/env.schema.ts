@@ -14,6 +14,7 @@ const envSchema = z
     MAIL_TRANSPORT: z.enum(["console", "file", "smtp"]).default("console"),
     MAIL_FROM: z.string().min(3).default("Student Project Hub <no-reply@localhost>"),
     SMTP_URL: optional,
+    CONTACT_INBOX: optional.pipe(z.email().optional()),
     MAIL_OUTBOX_DIR: z.string().default(".mail-outbox"),
     GOOGLE_CLIENT_ID: optional,
     GOOGLE_CLIENT_SECRET: optional,

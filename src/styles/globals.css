@@ -50,11 +50,27 @@
   --color-success: var(--success);
   --color-ring: var(--ring);
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --animate-drift: drift 18s ease-in-out infinite;
+
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(2.5rem, 2rem, 0) scale(1.12);
+    }
+  }
 }
 
 @layer base {
   * {
     @apply border-border;
+  }
+
+  html {
+    @apply motion-safe:scroll-smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -78,6 +94,14 @@
     radial-gradient(60rem 30rem at 10% -10%, oklch(0.62 0.2 277 / 0.2), transparent 60%),
     radial-gradient(50rem 30rem at 100% 0%, oklch(0.72 0.15 200 / 0.16), transparent 60%),
     radial-gradient(40rem 30rem at 50% 110%, oklch(0.68 0.19 330 / 0.12), transparent 60%);
+}
+
+@utility grid-fade {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  mask-image: radial-gradient(ellipse at 50% 30%, black, transparent 70%);
 }
 
 @media (prefers-reduced-motion: reduce) {
