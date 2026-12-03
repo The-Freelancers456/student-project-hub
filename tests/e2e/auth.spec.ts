@@ -107,6 +107,23 @@ test("sign up, verify, secure the account, sign in with 2FA, reset password", as
   await page.getByRole("button", { name: "I have saved them" }).click();
   await expect(page.getByText("Two-factor authentication is on.")).toBeVisible();
 
+  await page.getByRole("button", { name: "Collapse sidebar" }).click();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Expand sidebar" })).toBeVisible();
+  await expectAccessible(page);
+  await page.keyboard.press("ControlOrMeta+b");
+  await expect(page.getByRole("button", { name: "Collapse sidebar" })).toBeVisible();
+
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await expect(menu).toBeVisible();
+  await expectAccessible(page);
+  await menu.getByRole("link", { name: "Security" }).click();
+  await expect(page).toHaveURL(/\/settings\/security$/);
+  await expect(menu).toBeHidden();
+  await page.setViewportSize({ width: 1280, height: 720 });
+
   await page.goto("/settings/sessions");
   await expect(page.getByText("This device")).toBeVisible();
   await expectAccessible(page);

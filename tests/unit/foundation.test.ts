@@ -4,6 +4,7 @@ import { authErrorFromQuery, authErrorMessage } from "../../src/features/auth/er
 import { resetPasswordSchema, signInSchema, totpSchema } from "../../src/features/auth/schemas";
 import { profileSchema, toProfileData } from "../../src/features/profile/schemas";
 import { contentSecurityPolicy } from "../../src/lib/csp";
+import { initials } from "../../src/lib/initials";
 import { safeRedirectPath } from "../../src/lib/redirect";
 import { describeUserAgent } from "../../src/lib/user-agent";
 import { createMailer } from "../../src/server/adapters/mail";
@@ -152,6 +153,12 @@ describe("output safety", () => {
     const policy = contentSecurityPolicy("abc", false);
     expect(policy).toContain("'nonce-abc'");
     expect(policy).not.toContain("unsafe-eval");
+  });
+
+  it("builds avatar initials", () => {
+    expect(initials("Asha Devi Raman")).toBe("AR");
+    expect(initials("asha")).toBe("A");
+    expect(initials("   ")).toBe("?");
   });
 
   it("labels devices", () => {

@@ -31,9 +31,16 @@ export function SignOutButton() {
   }
 
   return (
-    <Button type="button" variant="outline" size="sm" pending={pending} onClick={signOut}>
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      pending={pending}
+      aria-label="Sign out"
+      title="Sign out"
+      onClick={signOut}
+    >
       {!pending && <LogOut aria-hidden />}
-      Sign out
     </Button>
   );
 }
