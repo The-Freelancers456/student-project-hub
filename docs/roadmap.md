@@ -1,6 +1,6 @@
 # Roadmap
 
-Phases 1 to 3 are done. Every phase ends with passing lint, typecheck, tests and build, updated docs, and a review.
+Phases 1 to 4 are done. Every phase ends with passing lint, typecheck, tests and build, updated docs, and a review.
 
 | Phase | Scope                                                                                                                                           |
 | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------- |

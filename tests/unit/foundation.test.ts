@@ -4,12 +4,20 @@ import { authErrorFromQuery, authErrorMessage } from "../../src/features/auth/er
 import { resetPasswordSchema, signInSchema, totpSchema } from "../../src/features/auth/schemas";
 import { profileSchema, toProfileData } from "../../src/features/profile/schemas";
 import { contentSecurityPolicy } from "../../src/lib/csp";
+import {
+  dueLabel,
+  humanise,
+  monthGrid,
+  progress,
+  weeklyCompletions,
+} from "../../src/features/dashboard/metrics";
 import { contactSchema, newsletterTokenSchema } from "../../src/features/marketing/schemas";
 import { contactNotificationEmail } from "../../src/features/marketing/server/emails";
 import { structuredData } from "../../src/features/marketing/structured-data";
 import { clientIp } from "../../src/lib/client-ip";
 import { initials } from "../../src/lib/initials";
 import { safeRedirectPath } from "../../src/lib/redirect";
+import { dateKey, resolveTimeZone } from "../../src/lib/time";
 import { describeUserAgent } from "../../src/lib/user-agent";
 import { createMailer } from "../../src/server/adapters/mail";
 import { verificationEmail } from "../../src/server/auth/emails";
@@ -203,5 +211,62 @@ describe("marketing", () => {
     const headers = new Headers({ "x-forwarded-for": "203.0.113.7, 10.0.0.1" });
     expect(clientIp(headers, "x-forwarded-for")).toBe("203.0.113.7");
     expect(clientIp(new Headers(), "x-forwarded-for")).toBe("unknown");
+  });
+});
+
+describe("dashboard metrics", () => {
+  it("ignores cancelled tasks when measuring progress", () => {
+    const groups = [
+      { status: "DONE", count: 1 },
+      { status: "TODO", count: 3 },
+      { status: "CANCELLED", count: 6 },
+    ];
+    expect(progress(groups)).toEqual({ done: 1, total: 4, percent: 25 });
+    expect(progress([])).toEqual({ done: 0, total: 0, percent: 0 });
+  });
+
+  it("buckets completions into weeks ending today", () => {
+    const now = new Date("2026-12-03T10:00:00Z");
+    const dates = ["2026-12-03", "2026-11-27", "2026-11-26", "2026-09-01"].map(
+      (day) => new Date(`${day}T10:00:00Z`),
+    );
+    const counts = weeklyCompletions(dates, now, "UTC").map((week) => week.count);
+    expect(counts).toEqual([0, 0, 0, 0, 0, 0, 1, 2]);
+  });
+
+  it("uses the viewer's calendar day", () => {
+    const lateEvening = new Date("2026-12-03T20:00:00Z");
+    expect(dateKey(lateEvening, "UTC")).toBe("2026-12-03");
+    expect(dateKey(lateEvening, "Asia/Kolkata")).toBe("2026-12-04");
+    expect(resolveTimeZone("Not/AZone")).toBe("UTC");
+  });
+
+  it("lays out a month from Monday", () => {
+    const weeks = monthGrid("2026-12-03");
+    expect(weeks[0]).toEqual([
+      null,
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06",
+    ]);
+    expect(weeks.flat().filter(Boolean)).toHaveLength(31);
+    expect(weeks.every((week) => week.length === 7)).toBe(true);
+  });
+
+  it("turns stored values into labels", () => {
+    expect(["TODO", "IN_PROGRESS", "OWNER"].map(humanise)).toEqual([
+      "To do",
+      "In progress",
+      "Owner",
+    ]);
+  });
+
+  it("describes due dates", () => {
+    expect(dueLabel("2026-12-03", "2026-12-03")).toBe("Due today");
+    expect(dueLabel("2026-12-04", "2026-12-03")).toBe("1 day left");
+    expect(dueLabel("2026-12-01", "2026-12-03")).toBe("2 days overdue");
   });
 });

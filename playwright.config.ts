@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { testDatabaseUrl } from "./tests/support/test-database";
 
-const PORT = 3100;
+const PORT = Number(process.env.E2E_PORT ?? 3100);
 const baseURL = `http://localhost:${PORT}`;
 export const MAIL_OUTBOX = path.resolve(".mail-outbox");
 

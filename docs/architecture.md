@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **approved**. Foundation, authentication (Phase 2) and the landing page (Phase 3) are implemented;
+Status: **approved**. Foundation, authentication, the landing page and the dashboard (Phases 2 to 4) are implemented;
 the other features described here are planned.
 
 ## 1. Requirements and assumptions

@@ -13,6 +13,7 @@ Project, task, document and the other features are planned in the [roadmap](docs
 - Session list and revocation
 - Student profile
 - Light and dark themes
+- Dashboard with project progress, tasks, calendar, meetings, team and charts
 - Landing page with contact form, double opt-in newsletter, privacy page and SEO metadata
 
 ## Run it locally
@@ -28,6 +29,9 @@ npm run dev                   # http://localhost:3000
 
 With the default `MAIL_TRANSPORT=console`, verification and reset links are printed
 in the terminal.
+
+To see the dashboard with sample data, sign up, then run
+`npm run db:demo -- you@example.com` (add `--remove` to delete it). Development only.
 
 ## Run it with Docker
 
@@ -86,6 +90,8 @@ them by email. The newsletter collects confirmed subscribers; sending issues is 
 | `npm run check`            | Format check, lint, typecheck, unit tests                                 |
 | `npm run test:integration` | Tests against PostgreSQL                                                  |
 | `npm run test:e2e`         | Browser and accessibility tests (`npx playwright install chromium` first) |
+
+Browser tests use port 3100; set `E2E_PORT` if it is taken.
 
 Integration and browser tests use a separate database whose name ends in `_test`
 (`TEST_DATABASE_URL`, or your database name plus `_test`). Create it, then run
