@@ -14,7 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export const REPOSITORY_URL = "https://github.com/Bharanitharan-M/student-project-hub";
+export const REPOSITORY_URL = "https://github.com/The-Freelancers456/student-project-hub";
 
 export const navLinks = [
   { href: "/#features", label: "Features" },
