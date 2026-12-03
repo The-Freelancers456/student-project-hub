@@ -54,7 +54,7 @@ export const features: Feature[] = [
     icon: ListChecks,
     title: "Tasks",
     description: "Kanban, list, calendar and timeline views with checklists and comments.",
-    available: false,
+    available: true,
   },
   {
     icon: FolderOpen,
@@ -117,7 +117,7 @@ export const steps = [
   },
   {
     title: "Build and track",
-    description: "Move tasks forward, keep files together and record decisions as you go.",
+    description: "Move tasks forward and record decisions as you go. File storage is planned.",
   },
   {
     title: "Prepare the submission",
@@ -148,7 +148,7 @@ export const faqs = [
   {
     question: "Is it ready to use?",
     answer:
-      "Partly. Accounts, projects, teams, milestones, notes and the dashboard work today. Tasks and the other features are being built in phases listed in the public roadmap.",
+      "Partly. Accounts, projects, teams, tasks, milestones, notes and the dashboard work today. The other features are being built in phases listed in the public roadmap.",
   },
   {
     question: "What does it cost?",

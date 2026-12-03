@@ -17,7 +17,7 @@ export function DashboardPreview() {
     <Section
       id="preview"
       title="A clear view of where you stand"
-      description="An illustration with sample data. The task board shown here is not released yet."
+      description="An illustration with sample data."
     >
       <div
         role="img"

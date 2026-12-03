@@ -1,8 +1,7 @@
 # Architecture
 
-Status: **approved**. Foundation, authentication, the landing page, the dashboard and projects (Phases 2 to 5)
-are implemented;
-the other features described here are planned.
+Status: **approved**. Foundation, authentication, the landing page, the dashboard, projects and tasks
+(Phases 2 to 6) are implemented; the other features described here are planned.
 
 ## 1. Requirements and assumptions
 
@@ -164,6 +163,14 @@ student-project-hub/
 4. The repository updates the row where `id`, `projectId` and `version` match.
 5. Activity and notification rows are written in the same transaction.
 6. A version mismatch returns a conflict; the board rolls back and refetches.
+
+As built in Phase 6:
+
+- Optimistic updates use React's `useOptimistic`; React Query was not needed.
+- Edits carry the `version`; moves do not, and are serialised by a lock on the project row.
+- Card ranks are compared by character code in the application, not by database collation.
+- A repeating task creates its next occurrence when it is completed, because the
+  worker does not exist yet.
 
 ## 7. API
 

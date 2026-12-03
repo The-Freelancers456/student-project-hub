@@ -18,7 +18,7 @@ export type MilestoneStatus = (typeof MILESTONE_STATUSES)[number];
 
 /** "IN_PROGRESS" to "In progress". */
 export const label = (value: string) =>
-  value.charAt(0) + value.slice(1).toLowerCase().replaceAll("_", " ");
+  value === "TODO" ? "To do" : value.charAt(0) + value.slice(1).toLowerCase().replaceAll("_", " ");
 
 export const roleDescriptions: Record<ProjectRole, string> = {
   OWNER: "Full control, including deleting the project",
@@ -43,6 +43,11 @@ const verbs: Record<string, string> = {
   "member.role": "changed a role:",
   "member.removed": "removed",
   "member.left": "left the project",
+  "task.created": "created the task",
+  "task.updated": "updated the task",
+  "task.moved": "moved",
+  "task.deleted": "deleted the task",
+  "task.commented": "commented on",
 };
 
 export function describeActivity(action: string, changes: unknown) {

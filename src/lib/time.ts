@@ -21,6 +21,28 @@ export function dateKey(date: Date, timeZone: string) {
   }).format(date);
 }
 
+/** The instant of a wall-clock time on a calendar day in a time zone. */
+export function zonedTime(day: string, time: string, timeZone: string) {
+  const wall = Date.parse(`${day}T${time}Z`);
+  const offset = (instant: number) => {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+    }).formatToParts(new Date(instant));
+    const get = (type: string) => parts.find((part) => part.type === type)!.value;
+    const shown = `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:${get("minute")}:${get("second")}Z`;
+    return Date.parse(shown) - instant;
+  };
+  // Applied twice so a daylight-saving change between the guesses is respected.
+  return new Date(wall - offset(wall - offset(wall)));
+}
+
 /** Whole days from one YYYY-MM-DD key to another. */
 export const daysBetween = (from: string, to: string) =>
   Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);

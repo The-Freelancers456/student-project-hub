@@ -1,6 +1,6 @@
 # Roadmap
 
-Phases 1 to 5 are done. Institutions and departments moved to Phase 5b. Every phase ends with passing lint, typecheck, tests and build, updated docs, and a review.
+Phases 1 to 6 are done. Institutions and departments moved to Phase 5b. Every phase ends with passing lint, typecheck, tests and build, updated docs, and a review.
 
 | Phase | Scope                                                                                                                                           |
 | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -11,7 +11,7 @@ Phases 1 to 5 are done. Institutions and departments moved to Phase 5b. Every ph
 | 5     | Projects, members, invitations, roles, milestones, notes, history                                                                               |
 | 5b    | Institutions and departments                                                                                                                    |
 | 6     | Tasks: list, kanban, calendar, timeline, recurrence, comments, mentions                                                                         |
-| 7     | Files: folders, upload, preview, versions, recycle bin                                                                                          |
+| 7     | Files: folders, upload, preview, versions, recycle bin, task attachments                                                                        |
 | 8     | Collaboration: chat, activity feed, notifications                                                                                               |
 | 9     | Calendar, reminders, Google Calendar sync                                                                                                       |
 | 10    | Document generator and report builder, DOCX and PDF export                                                                                      |

@@ -32,8 +32,8 @@ export function Hero({ signedIn }: { signedIn: boolean }) {
           Your final-year project, from idea to submission
         </h1>
         <p className="mx-auto max-w-2xl text-lg text-pretty text-muted-foreground">
-          One workspace for planning, tasks, files, reports, slides and viva practice. Projects and
-          teams work today and the rest is being built in the open.
+          One workspace for planning, tasks, files, reports, slides and viva practice. Projects,
+          teams and tasks work today and the rest is being built in the open.
         </p>
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
           <Button asChild>

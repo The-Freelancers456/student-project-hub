@@ -2,8 +2,8 @@
 
 An open-source platform for managing a final-year academic project from idea to submission.
 
-**Status: early development.** The landing page, accounts, dashboard and project management work today.
-Project, task, document and the other features are planned in the [roadmap](docs/roadmap.md).
+**Status: early development.** The landing page, accounts, dashboard, project management and tasks work today.
+Files, collaboration, documents and the other features are planned in the [roadmap](docs/roadmap.md).
 
 ## What works now
 
@@ -14,6 +14,8 @@ Project, task, document and the other features are planned in the [roadmap](docs
 - Student profile
 - Light and dark themes
 - Projects with team roles, email invitations, milestones, notes and history
+- Tasks as a board, list, calendar or timeline, with assignees, priorities, due dates,
+  repeats, checklists, comments and @mentions
 - Dashboard with project progress, tasks, calendar, meetings, team and charts
 - Landing page with contact form, double opt-in newsletter, privacy page and SEO metadata
 
@@ -79,13 +81,16 @@ them by email. The newsletter collects confirmed subscribers; sending issues is 
 
 ## Project roles
 
-| Role     | Can                                                                       |
-| -------- | ------------------------------------------------------------------------- |
-| Owner    | Everything, including deleting the project and changing any role          |
-| Leader   | Edit the project, manage members and reviewers, moderate notes            |
-| Member   | View, and write notes                                                     |
-| Guide    | View, write notes, set the status and manage milestones (one per project) |
-| Reviewer | View only                                                                 |
+| Role     | Can                                                                      |
+| -------- | ------------------------------------------------------------------------ |
+| Owner    | Everything, including deleting the project and changing any role         |
+| Leader   | Edit the project, manage members and reviewers, moderate notes and tasks |
+| Member   | View, write notes, create and edit tasks, comment                        |
+| Guide    | View, write notes, comment, set the status and manage milestones (one)   |
+| Reviewer | View only                                                                |
+
+A task can be deleted by its creator, an owner or a leader. Owners and leaders can
+remove any comment. A project has at most one guide.
 
 Invitations are accepted only by an account with the invited, verified email address.
 

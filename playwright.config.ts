@@ -10,6 +10,7 @@ export const MAIL_OUTBOX = path.resolve(".mail-outbox");
 export default defineConfig({
   testDir: "tests/e2e",
   timeout: 60_000,
+  expect: { timeout: 15_000 },
   fullyParallel: false,
   workers: 1,
   forbidOnly: Boolean(process.env.CI),

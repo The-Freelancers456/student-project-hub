@@ -1,9 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import type { z } from "zod";
 
-import { requireSession } from "@/features/auth/server/session";
 import {
   idSchema,
   inviteSchema,
@@ -16,41 +14,9 @@ import {
   roleChangeSchema,
   toProjectData,
 } from "@/features/projects/schemas";
-import { ProjectError } from "@/features/projects/server/errors";
 import * as members from "@/features/projects/server/member-service";
 import * as projects from "@/features/projects/server/project-service";
-import type { ActionResult } from "@/lib/action-result";
-import { logger } from "@/server/logger";
-
-const INVALID: ActionResult = { ok: false, message: "Check the highlighted fields and try again." };
-
-type User = Awaited<ReturnType<typeof requireSession>>["user"];
-
-/**
- * Every action: authenticate, validate, run the rule, translate failures. The
- * acting user always comes from the session, never from the request.
- */
-async function act<T extends z.ZodType>(
-  schema: T,
-  input: unknown,
-  run: (user: User, data: z.output<T>) => Promise<ActionResult>,
-): Promise<ActionResult> {
-  const { user } = await requireSession();
-  const parsed = schema.safeParse(input);
-  if (!parsed.success) return INVALID;
-
-  try {
-    const result = await run(user, parsed.data);
-    revalidatePath("/", "layout");
-    return result;
-  } catch (error) {
-    if (error instanceof ProjectError) return { ok: false, message: error.message };
-    logger.error("Project action failed", { userId: user.id, error: String(error) });
-    return { ok: false, message: "Something went wrong. Try again." };
-  }
-}
-
-const done = (message: string, href?: string): ActionResult => ({ ok: true, message, href });
+import { act, done } from "@/server/action";
 
 const parseId = (value: unknown) => idSchema.parse(value);
 

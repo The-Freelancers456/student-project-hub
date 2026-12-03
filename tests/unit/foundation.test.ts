@@ -21,6 +21,11 @@ import {
   invitableRoles,
 } from "../../src/features/projects/policy";
 import { projectSchema, toProjectData } from "../../src/features/projects/schemas";
+import { findMentions } from "../../src/features/tasks/mentions";
+import { byRank, planMove, rankBefore } from "../../src/features/tasks/ordering";
+import { nextOccurrence } from "../../src/features/tasks/recurrence";
+import { taskSchema } from "../../src/features/tasks/schemas";
+import { zonedTime } from "../../src/lib/time";
 import { clientIp } from "../../src/lib/client-ip";
 import { initials } from "../../src/lib/initials";
 import { safeRedirectPath } from "../../src/lib/redirect";
@@ -311,5 +316,88 @@ describe("project rules", () => {
     for (const repositoryUrl of ["javascript:alert(1)", "http://example.com"]) {
       expect(projectSchema.safeParse({ ...input, dueDate: "", repositoryUrl }).success).toBe(false);
     }
+  });
+});
+
+describe("task rules", () => {
+  it("ranks a card between its neighbours, comparing by character code", () => {
+    const items = [
+      { id: "b", rank: "a1" },
+      { id: "a", rank: "a0" },
+    ];
+    const middle = rankBefore(items, "b");
+    const start = rankBefore(items, "a");
+    const end = rankBefore(items, null);
+    const order = [
+      ...items,
+      { id: "m", rank: middle },
+      { id: "s", rank: start },
+      { id: "e", rank: end },
+    ]
+      .sort(byRank)
+      .map((item) => item.id);
+    expect(order).toEqual(["s", "a", "m", "b", "e"]);
+    // "Zz" sorts before "a0" by code point, unlike in many database collations.
+    expect(
+      [
+        { id: "1", rank: "a0" },
+        { id: "2", rank: "Zz" },
+      ].sort(byRank)[0]!.id,
+    ).toBe("2");
+  });
+
+  it("works out where a dragged card lands", () => {
+    const cards = [
+      { id: "1", status: "TODO" },
+      { id: "2", status: "TODO" },
+      { id: "3", status: "TODO" },
+      { id: "4", status: "DONE" },
+    ];
+    expect(planMove(cards, "1", "2")).toEqual({ status: "TODO", beforeId: "3" });
+    expect(planMove(cards, "3", "1")).toEqual({ status: "TODO", beforeId: "1" });
+    expect(planMove(cards, "1", "4")).toEqual({ status: "DONE", beforeId: "4" });
+    expect(planMove(cards, "1", "IN_REVIEW")).toEqual({ status: "IN_REVIEW", beforeId: null });
+    expect(planMove(cards, "1", "1")).toBeNull();
+  });
+
+  it("schedules repeats after the completion time and clamps month ends", () => {
+    const due = new Date("2027-01-31T10:00:00Z");
+    expect(nextOccurrence(due, "MONTHLY", due).toISOString()).toBe("2027-02-28T10:00:00.000Z");
+    const late = new Date("2027-02-20T00:00:00Z");
+    expect(nextOccurrence(due, "WEEKLY", late).toISOString()).toBe("2027-02-21T10:00:00.000Z");
+  });
+
+  it("finds whole-name mentions only", () => {
+    const members = [
+      { id: "1", name: "Ravi" },
+      { id: "2", name: "Ravi Kumar" },
+      { id: "3", name: "A.B" },
+    ];
+    expect(findMentions("ping @ravi kumar please", members)).toEqual(["2"]);
+    expect(findMentions("@Ravi, and mail x@Ravi.com @Ravindra @AxB", members)).toEqual(["1"]);
+  });
+
+  it("turns a calendar day into an instant in the viewer's zone", () => {
+    expect(zonedTime("2027-03-10", "23:59:59", "Asia/Kolkata").toISOString()).toBe(
+      "2027-03-10T18:29:59.000Z",
+    );
+    expect(zonedTime("2027-03-14", "23:59:59", "America/New_York").toISOString()).toBe(
+      "2027-03-15T03:59:59.000Z",
+    );
+  });
+
+  it("requires a due date for repeating tasks", () => {
+    const task = {
+      title: "Standup",
+      description: "",
+      status: "TODO",
+      priority: "NONE",
+      startDate: "",
+      dueDate: "",
+      recurrence: "WEEKLY",
+      milestoneId: "",
+      assigneeIds: [],
+    };
+    expect(taskSchema.safeParse(task).success).toBe(false);
   });
 });

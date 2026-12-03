@@ -9,6 +9,10 @@ const permissions = {
   "note.write": ["OWNER", "LEADER", "MEMBER", "GUIDE"],
   "note.moderate": ["OWNER", "LEADER"],
   "member.manage": ["OWNER", "LEADER"],
+  "task.write": ["OWNER", "LEADER", "MEMBER"],
+  "task.delete": ["OWNER", "LEADER"],
+  "comment.write": ["OWNER", "LEADER", "MEMBER", "GUIDE"],
+  "comment.moderate": ["OWNER", "LEADER"],
 } satisfies Record<string, ProjectRole[]>;
 
 export type Permission = keyof typeof permissions;

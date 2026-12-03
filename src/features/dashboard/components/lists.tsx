@@ -29,7 +29,14 @@ export function MyTasks({
           {tasks.map((task) => (
             <li key={task.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
               <div className="min-w-0">
-                <p className="truncate text-sm font-medium">{task.title}</p>
+                <p className="truncate text-sm font-medium">
+                  <Link
+                    href={`/projects/${task.project.slug}/tasks/${task.number}`}
+                    className="rounded-sm hover:underline"
+                  >
+                    {task.title}
+                  </Link>
+                </p>
                 <p className="text-xs text-muted-foreground">
                   {task.project.title} · {humanise(task.status)}
                   {task.priority !== "NONE" && ` · ${humanise(task.priority)} priority`}

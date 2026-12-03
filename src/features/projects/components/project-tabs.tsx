@@ -10,6 +10,7 @@ export function ProjectTabs({ slug, showSettings }: { slug: string; showSettings
   const base = `/projects/${slug}`;
   const tabs = [
     ["", "Overview"],
+    ["/tasks", "Tasks"],
     ["/timeline", "Timeline"],
     ["/members", "Members"],
     ["/notes", "Notes"],
@@ -21,7 +22,7 @@ export function ProjectTabs({ slug, showSettings }: { slug: string; showSettings
     <nav aria-label="Project" className="flex gap-1 overflow-x-auto border-b pb-px">
       {tabs.map(([path, name]) => {
         const href = `${base}${path}`;
-        const active = pathname === href;
+        const active = pathname === href || (path !== "" && pathname.startsWith(`${href}/`));
         return (
           <Link
             key={name}
